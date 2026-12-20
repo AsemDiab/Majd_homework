@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مغامرة العلوم</title>
+<meta name="claude:search" content="لعبة تعليمية عربية للطلاب في العلوم. يختار الطالب مرحلة (المجهر، الخلية، الجدول الدوري، الطاقة) ويجيب عن أسئلة اختيار من متعدد وأملأ الفراغ وصل بين العمودين، ويجمع النجوم والنقاط.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap">
+<style>
+:root{--bg:#eef6f1;--card:#fff;--ink:#16302b;--mut:#5b7570;--pri:#0f8b6d;--pri2:#0a6a53;--ok:#1f9d55;--no:#d64545;--ln:#cfe0d8;--hl:#ffd23f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1d1a;--card:#17302a;--ink:#e8f5f0;--mut:#9bbab2;--pri:#37c9a3;--pri2:#5fe0be;--ok:#4cd07f;--no:#ff7a7a;--ln:#2b4a42;--hl:#ffd23f}}
+:root[data-theme=dark]{--bg:#0e1d1a;--card:#17302a;--ink:#e8f5f0;--mut:#9bbab2;--pri:#37c9a3;--pri2:#5fe0be;--ok:#4cd07f;--no:#ff7a7a;--ln:#2b4a42;--hl:#ffd23f}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,Tahoma,sans-serif;font-size:18px;line-height:1.6;min-height:100vh}
+main{max-width:720px;margin:0 auto;padding:16px}
+h1{font-size:2.2rem;margin:.2em 0;font-weight:800}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700}
+.pill{background:var(--card);border:2px solid var(--ln);border-radius:999px;padding:2px 14px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:16px}
+.lvl{background:var(--card);border:3px solid var(--ln);border-radius:20px;padding:16px;text-align:right;font:inherit;color:inherit;cursor:pointer}
+.lvl:hover,.lvl:focus-visible{border-color:var(--pri);outline:none}
+.lvl .ic{font-size:2.4rem}.lvl b{display:block;font-size:1.3rem}.lvl small{color:var(--mut)}
+.bar{height:12px;background:var(--ln);border-radius:9px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;background:var(--pri);transition:width .3s}
+.q{background:var(--card);border:3px solid var(--ln);border-radius:22px;padding:20px;margin-top:12px}
+.q h2{font-size:1.45rem;margin:0 0 14px;line-height:1.5}
+.opt{display:block;width:100%;text-align:right;margin:8px 0;padding:12px 16px;font:inherit;color:inherit;background:var(--bg);border:3px solid var(--ln);border-radius:14px;cursor:pointer}
+.opt:hover:not(:disabled),.opt:focus-visible{border-color:var(--pri);outline:none}
+.opt.ok,.cell.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 22%,var(--card))}
+.opt.no,.cell.no{border-color:var(--no);background:color-mix(in srgb,var(--no) 22%,var(--card))}
+input[type=text]{width:100%;font:inherit;padding:12px;border-radius:14px;border:3px solid var(--ln);background:var(--bg);color:var(--ink)}
+input[type=text]:focus{outline:none;border-color:var(--pri)}
+.btn{font:inherit;font-weight:800;background:var(--pri);color:#fff;border:0;border-radius:14px;padding:10px 22px;cursor:pointer;margin-top:12px}
+:root[data-theme=dark] .btn,.btn:hover{background:var(--pri2)}
+@media(prefers-color-scheme:dark){.btn{color:#06201a}}
+.btn.alt{background:transparent;color:var(--ink);border:3px solid var(--ln)}
+.msg{margin-top:12px;font-weight:700;min-height:1.6em}
+.msg.ok{color:var(--ok)}.msg.no{color:var(--no)}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cell{padding:12px;border:3px solid var(--ln);border-radius:14px;background:var(--bg);font:inherit;color:inherit;cursor:pointer;text-align:center}
+.cell.sel{border-color:var(--hl);box-shadow:0 0 0 3px var(--hl)}
+.cell:disabled{cursor:default}
+.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media(prefers-reduced-motion:reduce){.shake{animation:none}}
+.stars{font-size:3rem;letter-spacing:6px;text-align:center}.res{text-align:center}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const L=[
+{n:"عالم المجهر",ic:"🔬",it:[
+{t:"mc",q:"يُعبَّر عن الرقم واحد باللاتينية بالرمز:",o:["I","V","X","L"],a:0},
+{t:"mc",q:"من أول من رأى الكائنات الحية الدقيقة؟",o:["أنتوني فان ليفنهوك","روبرت هوك","لويس باستور","ماتياس شلايدن"],a:0},
+{t:"mc",q:"متى شوهدت أول خلايا الفلين المأخوذة من جذع شجرة البلوط؟",o:["1665م","1590م","1838م","1900م"],a:0},
+{t:"fill",q:"من أول من رأى خلايا الفلين المأخوذة من جذع شجرة البلوط؟",a:["روبرت هوك","هوك"],h:"اسمه الأول روبرت"},
+{t:"mc",q:"لماذا سُمّي المجهر المركّب بهذا الاسم؟",o:["لأنه يتركب من عدستين أو أكثر","لأنه يكبّر الأجسام ألف مرة","لأنه مصنوع من عدة معادن","لأنه يرى الأجسام المركّبة فقط"],a:0},
+{t:"mc",q:"ما أسماء العدسات في المجهر المركّب؟",o:["العينية والشيئية","المقعرة والمحدبة","الأمامية والخلفية","الكبيرة والصغيرة"],a:0},
+{t:"mc",q:"ما الكائن الحي الذي يتحرك عن طريق الأهداب؟",o:["البراميسيوم","الأميبا","اليوغلينا","البكتيريا"],a:0},
+{t:"mc",q:"أي الآتية لا يمكن مشاهدتها في قطرة ماء راكد باستخدام المجهر المركّب؟",o:["الفيروسات","الأميبا","البراميسيوم","الطحالب"],a:0},
+{t:"mc",q:"ما أهمية استخدام بودرة الميثيل سليلوز عند مشاهدة الكائنات الحية الدقيقة؟",o:["إبطاء حركتها لتسهيل مشاهدتها","قتلها","تلوينها","تكبيرها"],a:0},
+{t:"mc",q:"أي العينات الآتية يمكن مشاهدتها باستخدام مجهر التشريح؟",o:["حشرة كاملة","فيروس","بكتيريا","خلية دم واحدة"],a:0},
+{t:"mc",q:"أي الآتي من خصائص خلايا البشرة في البصل؟",o:["شفافة وتتكون من طبقة رقيقة","خضراء اللون","تحتوي على بلاستيدات خضراء","لا تحتوي على جدار خلوي"],a:0},
+{t:"match",q:"صِل العالم بإنجازه:",p:[["روبرت هوك","رأى خلايا الفلين"],["فان ليفنهوك","رأى الكائنات الدقيقة"],["العدسة العينية","قريبة من عين الفاحص"],["العدسة الشيئية","قريبة من العينة"]]}]},
+{n:"أسرار الخلية",ic:"🧫",it:[
+{t:"mc",q:"أي الآتي من بنود النظرية الخلوية؟",o:["الخلية هي وحدة البناء والوظيفة في الكائن الحي","كل الخلايا لها جدار خلوي","الخلايا تنشأ من الهواء","النواة موجودة في البكتيريا فقط"],a:0},
+{t:"mc",q:"مم تتكون النواة؟",o:["غشاء نووي ونُوَيّة ومادة وراثية","جدار خلوي وفجوة","بلاستيدات وميتوكوندريا","ريبوسومات فقط"],a:0},
+{t:"mc",q:"ما العُضية الموجودة في الخلية الحيوانية ولا توجد في الخلية النباتية؟",o:["السنتريول (الجسم المركزي)","البلاستيدات الخضراء","الجدار الخلوي","الفجوة العصارية الكبيرة"],a:0},
+{t:"mc",q:"ما العُضية الموجودة في الخلية النباتية ولا توجد في الخلية الحيوانية؟",o:["البلاستيدات الخضراء","الميتوكوندريا","النواة","الريبوسومات"],a:0},
+{t:"mc",q:"أي الآتي من أنواع البلاستيدات؟",o:["البلاستيدات الملونة","الأجسام المحللة","الأجسام المركزية","الشبكة الإندوبلازمية"],a:0},
+{t:"fill",q:"كم عدد كروموسومات الإنسان؟",a:["46","٤٦"],h:"عدد زوجي"},
+{t:"fill",q:"كم عدد كروموسومات النملة؟",a:["48","٤٨"],h:"راجع جدول كتابك"},
+{t:"mc",q:"أي العُضيات تسهم في هضم وتحليل مكونات الخلية عند موتها؟",o:["الأجسام المحللة (الليسوسومات)","الميتوكوندريا","الريبوسومات","جهاز جولجي"],a:0},
+{t:"mc",q:"أي النباتات الآتية تتكاثر بطريقة الفسائل؟",o:["النخيل","القمح","الفول","الذرة"],a:0},
+{t:"match",q:"صِل العضية بالخلية التي تميّزها:",p:[["الجدار الخلوي","نباتية"],["السنتريول","حيوانية"],["البلاستيدات الخضراء","نباتية"],["النواة","نباتية وحيوانية"]]}]},
+{n:"الجدول الدوري",ic:"⚛️",it:[
+{t:"mc",q:"ما رمز النترات وشحنتها؟",o:["NO₃⁻","NO₂⁻","NH₄⁺","SO₄²⁻"],a:0},
+{t:"mc",q:"اكتب التوزيع الإلكتروني للفوسفور P₁₅:",o:["1s² 2s² 2p⁶ 3s² 3p³","1s² 2s² 2p⁶ 3s² 3p⁵","1s² 2s² 2p⁶ 3s³ 3p²","1s² 2s² 2p⁵ 3s² 3p⁴"],a:0},
+{t:"mc",q:"تحاول العناصر الوصول إلى حالة:",o:["الاستقرار","التفاعل الدائم","الذوبان","التأين الكامل"],a:0},
+{t:"mc",q:"في العناصر النبيلة يكون المدار الأخير:",o:["ممتلئًا","فارغًا","نصف ممتلئ","يحتوي إلكترونًا واحدًا"],a:0},
+{t:"mc",q:"ما التوزيع الإلكتروني للأكسجين O₈؟",o:["1s² 2s² 2p⁴","1s² 2s² 2p⁶","1s² 2s² 2p²","1s² 2s¹ 2p⁵"],a:0},
+{t:"mc",q:"نعبّر عن عدد إلكترونات التكافؤ بـ:",o:["عدد الإلكترونات في المستوى الأخير","عدد البروتونات","عدد النيوترونات","عدد المستويات"],a:0},
+{t:"mc",q:"كيف نعرف أن العنصر في أي مجموعة في الجدول الدوري؟",o:["من عدد إلكترونات التكافؤ","من عدد النيوترونات","من لونه","من حالته الفيزيائية"],a:0},
+{t:"fill",q:"ما رقم المجموعة الملقبة بالغازات النبيلة؟ (مثال: 1A)",a:["8A","8a","٨A"],h:"الرقم ثم الحرف A"},
+{t:"fill",q:"كم عدد مجموعات الفئة A في الجدول الدوري؟",a:["8","٨","ثمان","ثمانية"],h:"عدد زوجي"},
+{t:"fill",q:"ما رقم المجموعة الملقبة بالهالوجينات؟ (مثال: 1A)",a:["7A","7a","٧A"],h:"قبل الغازات النبيلة مباشرة"},
+{t:"mc",q:"ما الصيغة الكيميائية للماء؟",o:["H₂O","HO₂","H₂O₂","OH"],a:0},
+{t:"mc",q:"ما الصيغة الكيميائية لبروميد المغنيسيوم؟",o:["MgBr₂","Mg₂Br","MgBr","Mg₂Br₃"],a:0},
+{t:"mc",q:"ما شحنة السيليكون Si؟",o:["4+ أو 4−","1+","2−","صفر"],a:0},
+{t:"match",q:"صِل المجموعة بلقبها:",p:[["1A","الفلزات القلوية"],["2A","الفلزات القلوية الأرضية"],["7A","الهالوجينات"],["8A","الغازات النبيلة"]]}]},
+{n:"عالم الطاقة",ic:"⚡",it:[
+{t:"mc",q:"ماذا يحدث للطاقة الميكانيكية لجسم إذا زادت طاقة الوضع له (دون احتكاك)؟",o:["تبقى ثابتة","تزداد","تنعدم","تقل"],a:0},
+{t:"mc",q:"ماذا يحدث لطاقة الحركة لجسم إذا زادت طاقة الوضع له (دون احتكاك)؟",o:["تقل","تزداد","تبقى ثابتة","تتضاعف"],a:0},
+{t:"mc",q:"عند تصادم سيارتين مسرعتين تكون الأضرار أكبر من تصادم سيارتين بطيئتين. ما السبب؟",o:["طاقة الحركة تزداد بزيادة السرعة","طاقة الوضع أكبر","كتلتهما أكبر دائمًا","الجاذبية أكبر"],a:0},
+{t:"mc",q:"أي المواقف الآتية تتحول فيها طاقة الحركة إلى طاقة وضع في مجال الجاذبية؟",o:["قذف كرة إلى أعلى","سقوط ثمرة من شجرة","انزلاق طفل من زحليقة","توقف سيارة على أرض مستوية"],a:0},
+{t:"fill",q:"ما وحدة قياس الطاقة وفق النظام الدولي للوحدات؟",a:["جول","الجول","joule","j"],h:"سُمّيت باسم عالم إنجليزي"},
+{t:"mc",q:"أي أشكال الطاقة يمتلكها الجسم بسبب حركته بسرعة ما؟",o:["طاقة الحركة","طاقة الوضع","الطاقة الكيميائية","الطاقة النووية"],a:0},
+{t:"mc",q:"بمَ تمتاز طاقة الحركة دائمًا؟",o:["قيمتها موجبة أو صفر","قيمتها سالبة","ثابتة لا تتغير","لا تعتمد على الكتلة"],a:0},
+{t:"mc",q:"أي الآتي لا تعتمد عليه طاقة الوضع في مجال الجاذبية الأرضية لجسم ما؟",o:["سرعة الجسم","كتلة الجسم","ارتفاع الجسم","عجلة الجاذبية"],a:0},
+{t:"mc",q:"أي الأجسام الآتية يمتلك أقل طاقة حركة؟",o:["سيارة متوقفة","طائرة تحلّق","دراجة تسير","كرة متدحرجة"],a:0},
+{t:"fill",q:"ما وحدة قياس طاقة الوضع؟",a:["جول","الجول","joule","j"],h:"نفس وحدة كل أنواع الطاقة"},
+{t:"match",q:"صِل الكمية بوحدتها:",p:[["الطاقة","جول"],["الكتلة","كيلوجرام"],["السرعة","متر/ث"],["الارتفاع","متر"]]}]}
+];
+const $=s=>document.querySelector(s),app=$("#app");
+const norm=s=>s.toString().toLowerCase().replace(/[\u064B-\u0652ـ\s]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/^ال/,"");
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let best={},score=0,cur,idx,ok;
+function home(){
+ const tot=Object.values(best).reduce((a,b)=>a+b,0);
+ app.innerHTML=`<div class="top"><span class="pill">⭐ ${tot}</span><span class="pill">${L.reduce((a,l)=>a+l.it.length,0)} سؤالًا</span></div>
+ <h1>مغامرة العلوم 🚀</h1><p>اختر مرحلة وأجب عن الأسئلة لتجمع النجوم.</p><div class="grid">`+
+ L.map((l,i)=>`<button class="lvl" onclick="start(${i})"><span class="ic">${l.ic}</span><b>${l.n}</b><small>${l.it.length} أسئلة${best[i]!=null?" · أفضل نتيجة "+best[i]+"/"+l.it.length:""}</small></button>`).join("")+"</div>";
+}
+function start(i){cur=i;idx=0;ok=0;score=0;show()}
+function show(){
+ const l=L[cur],it=l.it[idx];
+ app.innerHTML=`<div class="top"><button class="btn alt" style="margin:0" onclick="home()">رجوع</button><span class="pill">${l.ic} ${l.n}</span><span class="pill">✅ ${ok}</span></div>
+ <div class="bar"><i style="width:${idx/l.it.length*100}%"></i></div><div class="q"><h2>${it.q}</h2><div id="box"></div><div class="msg" id="msg"></div><div id="nx"></div></div>`;
+ ({mc,fill,match})[it.t](it);
+}
+function done(good,txt){
+ if(good)ok++;const m=$("#msg");m.className="msg "+(good?"ok":"no");m.textContent=txt;
+ const last=idx==L[cur].it.length-1;
+ $("#nx").innerHTML=`<button class="btn" id="go">${last?"النتيجة":"التالي"}</button>`;
+ $("#go").onclick=()=>{if(last)end();else{idx++;show()}};$("#go").focus();
+}
+function mc(it){
+ const o=sh(it.o.map((t,i)=>({t,c:i==it.a})));
+ $("#box").innerHTML=o.map((x,i)=>`<button class="opt" data-i="${i}">${x.t}</button>`).join("");
+ document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+  const x=o[b.dataset.i];document.querySelectorAll(".opt").forEach(e=>{e.disabled=true;if(o[e.dataset.i].c)e.classList.add("ok")});
+  if(!x.c)b.classList.add("no");done(x.c,x.c?"أحسنت! 🎉":"الإجابة الصحيحة: "+it.o[it.a]);});
+}
+function fill(it){
+ $("#box").innerHTML=`<input type="text" id="in" placeholder="اكتب إجابتك هنا" autocomplete="off"><div style="color:var(--mut);margin-top:6px">💡 ${it.h||""}</div><button class="btn" id="ck">تحقق</button>`;
+ const f=()=>{const v=norm($("#in").value);if(!v)return;$("#in").disabled=true;$("#ck").remove();
+  const g=it.a.some(a=>norm(a)==v);done(g,g?"أحسنت! 🎉":"الإجابة الصحيحة: "+it.a[0]);};
+ $("#ck").onclick=f;$("#in").onkeydown=e=>{if(e.key=="Enter")f()};$("#in").focus();
+}
+function match(it){
+ const R=sh(it.p.map(p=>p[1]));let sel=null,got=0,bad=0;
+ $("#box").innerHTML=`<div class="mt"><div>${it.p.map((p,i)=>`<button class="cell" style="width:100%;margin:4px 0" data-l="${i}">${p[0]}</button>`).join("")}</div><div>${R.map(r=>`<button class="cell" style="width:100%;margin:4px 0" data-r="${r}">${r}</button>`).join("")}</div></div>`;
+ document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-l]").forEach(e=>e.classList.remove("sel"));sel=b;b.classList.add("sel")});
+ document.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{
+  if(!sel)return $("#msg").textContent="اختر عنصرًا من العمود الأول أولًا";
+  if(it.p[sel.dataset.l][1]==b.dataset.r){sel.classList.remove("sel");[sel,b].forEach(e=>{e.classList.add("ok");e.disabled=true});sel=null;
+   if(++got==it.p.length)done(bad==0,bad?"أكملت التوصيل بعد "+bad+" محاولة خاطئة":"ممتاز! كل التوصيلات صحيحة 🎉");else $("#msg").textContent="";}
+  else{bad++;b.classList.add("no","shake");setTimeout(()=>b.classList.remove("no","shake"),400)}});
+}
+function end(){
+ const n=L[cur].it.length,p=ok/n,s=p>=.9?3:p>=.6?2:p>=.3?1:0;
+ best[cur]=Math.max(best[cur]||0,ok);
+ app.innerHTML=`<div class="q res"><div class="stars">${"⭐".repeat(s)}${"☆".repeat(3-s)}</div><h2>${s==3?"بطل العلوم!":s==2?"عمل رائع!":s==1?"بداية جيدة":"حاول مرة أخرى"}</h2><p>أجبت إجابة صحيحة عن ${ok} من ${n}</p>
+ <button class="btn" onclick="start(${cur})">إعادة المرحلة</button> <button class="btn alt" onclick="home()">كل المراحل</button></div>`;
+}
+home();
+</script>
+</body>
+</html>
